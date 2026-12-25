@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2a">
+  <title>HAMULAL MAHARAJ — Number Sheet Workbench</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="HAMULAL MAHARAJ workspace home"><span class="brand-mark">HM</span><span><strong>HAMULAL MAHARAJ</strong><small>Number sheet workspace</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav id="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-item" data-page="clients"><span>♙</span> Add Clients <b id="navClients">0</b></button>
+        <button class="nav-item" data-page="reports"><span>▤</span> Reports</button>
+        <button class="nav-item" data-page="ledger"><span>≋</span> Ledger Report</button>
+        <button class="nav-item" data-page="sheets"><span>▦</span> Add Sheet <b id="navSheets">0</b></button>
+        <button class="nav-item" data-page="mtk"><span>▦</span> MTK</button>
+        <button class="nav-item" data-page="results"><span>◈</span> Result Chart</button>
+        <button class="nav-item" data-page="agents"><span>◉</span> Agents</button>
+        <a class="nav-item" href="comparison.html"><span>⇄</span> HAMULAL MAHARAJ comparison</a>
+        <button class="nav-item" data-page="paste-history"><span>▤</span> Paste history</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-note"><span class="pulse"></span><span><strong>Local workspace</strong><small>Saved in this browser</small></span></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings & backup</button>
+        <div class="version">HAMULAL MAHARAJ · LOCAL BUILD</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">HM</span> HAMULAL MAHARAJ</div>
+        <div class="crumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions"><span class="today-chip" id="todayChip"></span><button class="icon-btn" id="quickAdd" title="Add entry">＋</button><div class="avatar">SD</div></div>
+      </header>
+
+      <div class="content">
+        <section class="page" id="page-mtk"></section>
+        <section class="page" id="page-paste-history"><div class="page-heading"><div><div class="eyebrow">WORKSPACE ACTIVITY</div><h1>Paste history</h1><p>Review applied batches and remove their contributions from the original sheet.</p></div></div><article class="panel-card"><div id="pasteHistoryList"></div></article></section>
+        <section class="page active" id="page-home">
+          <div class="page-heading"><div><div class="eyebrow">YOUR OPERATIONS</div><h1>Overview</h1><p>A clear view of sheets, entries and account activity.</p></div><button class="button primary" data-go="sheets">＋ New sheet</button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Active sheets</span><span class="stat-icon lilac">▦</span></div><strong id="statSheets">0</strong><small>Across this workspace</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Clients</span><span class="stat-icon blue">♙</span></div><strong id="statClients">0</strong><small>Saved client records</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Entries today</span><span class="stat-icon green">↗</span></div><strong id="statEntries">0</strong><small id="statEntrySub">Sheet entries recorded today</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Ledger balance</span><span class="stat-icon amber">₹</span></div><strong id="statBalance">₹0</strong><small>Net in minus out</small></article>
+          </div>
+          <div class="home-grid">
+            <article class="panel-card"><div class="panel-head"><div><h2>Recent sheets</h2><p>Your latest working sheets</p></div><button class="text-button" data-go="sheets">View all →</button></div><div id="recentSheets" class="recent-list"></div></article>
+            <article class="panel-card"><div class="panel-head"><div><h2>Quick actions</h2><p>Continue your workflow</p></div></div><div class="quick-grid"><button class="quick-action" data-go="sheets"><span class="quick-icon lilac">▦</span><strong>Create a sheet</strong><small>Start a new date or book</small></button><button class="quick-action" data-go="clients"><span class="quick-icon blue">♙</span><strong>Add a client</strong><small>Save a client record</small></button><button class="quick-action" data-go="results"><span class="quick-icon green">◈</span><strong>Declare a result</strong><small>Record a result for a date</small></button><button class="quick-action" data-go="ledger"><span class="quick-icon amber">≋</span><strong>Record a transaction</strong><small>Update the client ledger</small></button></div></article>
+          </div>
+          <div class="notice"><span>ⓘ</span><div><strong>Calculation behavior is explicit</strong><p>The panel uses the calculation rules traced from the supplied debug build. Results retain a breakdown of each calculation.</p></div></div>
+        </section>
+
+        <section class="page" id="page-sheets">
+          <div class="page-heading"><div><div class="eyebrow">WORKING RECORDS</div><h1>Sheets</h1><p>Create a sheet, enter records, and review saved entries.</p></div><button class="button primary" id="addSheetBtn">＋ New sheet</button></div>
+          <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="sheetSearch" placeholder="Search sheets or clients…"></div><select id="sheetFilter"><option value="all">All sheets</option><option value="open">Open</option><option value="closed">Closed</option></select></div>
+          <div id="sheetCards" class="sheet-grid"></div>
+        </section>
+
+        <section class="page" id="page-sheet-detail">
+          <div class="page-heading"><div><button class="back-link" data-go="sheets">← All sheets</button><div class="eyebrow" id="detailEyebrow">SHEET</div><h1 id="detailTitle">Sheet</h1><p id="detailSubtitle"></p></div><div class="heading-actions"><button class="button subtle" id="toggleSheetStatus">Close sheet</button><button class="button primary" id="entryFocus">＋ Add entry</button></div></div>
+          <div class="notice compact"><span>ⓘ</span><div><strong>Panel calculations</strong><p>Edit client number positions, then save the panel. Declare a result from Results to calculate the recorded amounts.</p></div></div>
+          <article class="panel-card number-board-card"><div class="panel-head"><div><h2>Inner sheet · number board</h2><p>Select a two-digit box number, then enter its amount below.</p></div><span class="soft-tag">01–99 · 00</span></div><div class="board-layout"><div class="board-main"><div class="board-slot-row"><span class="board-slot-label">Entry position</span><button type="button" class="slot-button selected" data-slot="A">A</button><button type="button" class="slot-button" data-slot="B">B</button><span class="selected-number">Selected: <strong id="selectedNumberLabel">—</strong></span></div><div class="number-board" id="numberBoard" aria-label="Two digit number board"></div></div><div class="number-pad-wrap"><div class="board-slot-label">Quick input</div><div class="number-pad" id="numberPad"><button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="clear" class="pad-action">C</button><button type="button" data-key="0">0</button><button type="button" data-key="back" class="pad-action">⌫</button></div><p class="pad-help">Grid selection fills the box number field.</p></div></div></article>
+          <div class="panel-card entry-card"><div class="panel-head"><div><h2>New entry</h2><p>Add a line to this sheet</p></div><span class="soft-tag">SHEET ENTRY</span></div>
+            <form id="entryForm" class="form-grid entry-form">
+              <label>Client<select id="entryClient"><option value="">No client selected</option></select></label>
+              <label>Entry position<select id="entrySlot"><option>A</option><option>B</option></select></label>
+              <label>Entry type<select id="entryType"><option>Jodi</option><option>Haraf</option><option>Panel</option><option>Laddi</option><option>Crossing</option><option>Other</option></select></label>
+              <label>Enter box no<input id="entryNumber" placeholder="Choose a number or type it" required maxlength="32"></label>
+              <label>Amount<input id="entryAmount" type="number" min="0" step="0.01" placeholder="0.00" required></label>
+              <label class="span-two">Note <span class="optional">optional</span><input id="entryNote" maxlength="160" placeholder="Short note"></label>
+              <div class="form-actions span-two"><button type="reset" class="button subtle">Clear</button><button type="submit" class="button primary">Save entry</button></div>
+            </form>
+          </div>
+          <article class="panel-card table-card"><div class="panel-head"><div><h2>Entry list</h2><p id="entryCount">0 entries</p></div><button class="button subtle small" id="exportEntries">Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>TIME</th><th>CLIENT</th><th>POSITION</th><th>TYPE</th><th>NUMBER</th><th>AMOUNT</th><th>NOTE</th><th></th></tr></thead><tbody id="entriesBody"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-clients">
+          <div class="page-heading"><div><div class="eyebrow">MASTER RECORDS</div><h1>Clients</h1><p>Keep client details together with their sheet and ledger activity.</p></div><button class="button primary" id="addClientBtn">＋ Add client</button></div>
+          <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="clientSearch" placeholder="Search clients…"></div><span class="toolbar-count" id="clientCount"></span></div>
+          <div id="clientTable" class="panel-card table-card"></div>
+        </section>
+
+        <section class="page" id="page-agents">
+          <div class="page-heading"><div><div class="eyebrow">MASTER RECORDS</div><h1>Agents</h1><p>Maintain agent records and opening balances.</p></div><button class="button primary" id="addAgentBtn">＋ Add agent</button></div>
+          <div id="agentTable" class="panel-card table-card"></div>
+        </section>
+
+        <section class="page" id="page-results">
+          <div class="page-heading"><div><div class="eyebrow">RESULT REGISTER</div><h1>Results</h1><p>Declare a result and review the calculation for each client.</p></div></div>
+          <div class="home-grid result-layout"><article class="panel-card"><div class="panel-head"><div><h2>Declare result</h2><p>Save a result against a sheet and date</p></div><span class="soft-tag">MANUAL RECORD</span></div><form id="resultForm" class="form-grid"><label>Sheet<select id="resultSheet" required></select></label><label>Date<input id="resultDate" type="date" required></label><label>Result number / code<input id="resultNumber" maxlength="32" placeholder="Enter result" required></label><label>Label <span class="optional">optional</span><input id="resultLabel" maxlength="80" placeholder="e.g. evening result"></label><div class="form-actions span-two"><button class="button primary" type="submit">Declare result</button></div></form></article><article class="panel-card"><div class="panel-head"><div><h2>Matching entries</h2><p>Calculated account totals</p></div></div><div id="resultMatches" class="empty-state small-empty">Choose a declared result to review matching entries.</div></article></div>
+          <article class="panel-card table-card section-gap"><div class="panel-head"><div><h2>Declared results</h2><p>Results saved in this workspace</p></div></div><div id="resultTable"></div></article>
+        </section>
+
+        <section class="page" id="page-ledger">
+          <div class="page-heading"><div><div class="eyebrow">ACCOUNT ACTIVITY</div><h1>Khata & ledger</h1><p>Record money in or out and review the running ledger.</p></div><div class="balance-pill">Net balance <strong id="ledgerBalance">₹0</strong></div></div>
+          <div class="home-grid"><article class="panel-card"><div class="panel-head"><div><h2>New transaction</h2><p>One record at a time</p></div></div><form id="transactionForm" class="form-grid"><label>Client<select id="transactionClient" required></select></label><label>Direction<select id="transactionDirection"><option value="in">In</option><option value="out">Out</option></select></label><label>Amount<input id="transactionAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Date<input id="transactionDate" type="date" required></label><label class="span-two">Description<input id="transactionNote" maxlength="160" placeholder="Optional note"></label><div class="form-actions span-two"><button class="button primary" type="submit">Save transaction</button></div></form></article><article class="panel-card balance-card"><div class="eyebrow">WORKSPACE TOTAL</div><h2 id="ledgerBalanceLarge">₹0</h2><p>Calculated from saved in/out transactions. This is a bookkeeping total, not a payout calculation.</p><div class="balance-breakdown"><span>Money in <strong id="totalIn">₹0</strong></span><span>Money out <strong id="totalOut">₹0</strong></span></div></article></div>
+          <article class="panel-card table-card section-gap"><div class="panel-head"><div><h2>Transaction history</h2><p id="transactionCount">0 transactions</p></div><button class="button subtle small" id="exportTransactions">Export CSV</button></div><div id="transactionTable"></div></article>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE SUMMARY</div><h1>Reports</h1><p>Filter saved records and print or export a review.</p></div><button class="button primary" id="printReport">Print report</button></div>
+          <div class="toolbar report-toolbar"><label>From <input id="reportFrom" type="date"></label><label>To <input id="reportTo" type="date"></label><select id="reportClient"><option value="all">All clients</option></select><button class="button subtle" id="clearReportFilters">Clear filters</button></div>
+          <div class="stat-grid report-stats"><article class="stat-card"><div class="stat-top"><span>Entries</span><span class="stat-icon lilac">▦</span></div><strong id="reportEntries">0</strong><small>Matching records</small></article><article class="stat-card"><div class="stat-top"><span>Entry amount</span><span class="stat-icon blue">₹</span></div><strong id="reportEntryAmount">₹0</strong><small>Sum of recorded amounts</small></article><article class="stat-card"><div class="stat-top"><span>Money in</span><span class="stat-icon green">↗</span></div><strong id="reportIn">₹0</strong><small>Transactions in range</small></article><article class="stat-card"><div class="stat-top"><span>Money out</span><span class="stat-icon amber">↙</span></div><strong id="reportOut">₹0</strong><small>Transactions in range</small></article></div>
+          <article class="panel-card table-card"><div class="panel-head"><div><h2>Filtered sheet entries</h2><p>Raw records; no implied winnings</p></div><button class="button subtle small" id="exportReport">Export CSV</button></div><div id="reportTable"></div></article>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE CONTROLS</div><h1>Settings & backup</h1><p>Manage local allocation records and protect your workspace data.</p></div></div>
+          <div class="home-grid settings-grid"><article class="panel-card"><div class="panel-head"><div><h2>Time allocation register</h2><p>Local tracking for user expiry</p></div><button class="button primary small" id="addAllocationBtn">＋ Add allocation</button></div><div class="notice compact"><span>ⓘ</span><div><strong>This is local bookkeeping</strong><p>It does not connect to or change the original service’s admin system.</p></div></div><div id="allocationTable" class="settings-list"></div></article><article class="panel-card"><div class="panel-head"><div><h2>Backup & restore</h2><p>Keep a copy of your local records</p></div></div><div class="backup-actions"><button class="button subtle" id="downloadBackup">Download JSON backup</button><label class="button subtle file-label">Restore JSON backup<input type="file" id="restoreBackup" accept="application/json,.json"></label></div><p class="muted-text">Data is stored in this browser on this computer. A backup file is the portable copy. Restoring replaces current data after confirmation.</p><button class="text-danger" id="clearAllData">Clear all local records</button></article></div>
+          <article class="panel-card formula-card"><div class="panel-head"><div><h2>Calculation policy</h2><p>Keep domain formulas visible and deliberate</p></div><span class="soft-tag">SOURCE RULES</span></div><p>The calculation engine follows the supplied debug source. Release parity, reference handling and the full paste grammar still need live comparison. Local records and backups remain on this device.</p></article>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="recordDialog"><form method="dialog" id="recordDialogForm"><div class="dialog-head"><div><div class="eyebrow" id="dialogEyebrow">NEW RECORD</div><h2 id="dialogTitle">Add record</h2></div><button type="button" class="close-btn" data-dialog-close aria-label="Close">×</button></div><div id="dialogFields" class="form-grid"></div><div class="form-actions dialog-actions"><button type="button" class="button subtle" data-dialog-close>Cancel</button><button type="submit" class="button primary" id="dialogSubmit" value="default">Save</button></div></form></dialog>
+  <script src="engine.js"></script>
+  <script src="patti-table.js"></script>
+  <script src="mtk.js"></script>
+  <script src="mtk-grid.js"></script>
+  <script src="sheet-cutting.js"></script>
+  <script src="paste.js"></script>
+  <script src="paste-batches.js"></script>
+  <script src="enhancements.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
