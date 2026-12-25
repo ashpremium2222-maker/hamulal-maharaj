@@ -1,4 +1,4 @@
-const crypto=require('node:crypto');
+const auth=require('../auth-session.cjs');
 const {MongoClient}=require('mongodb');
 let connection;
 async function collection(){
@@ -17,9 +17,15 @@ async function collection(){
 }
 module.exports=async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
-  const expected=Buffer.from(process.env.SYNC_ACCESS_KEY||'');
-  const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
-  if(!expected.length||supplied.length!==expected.length||!crypto.timingSafeEqual(supplied,expected))return res.status(401).json({error:'Invalid sync access key.'});
+  const bearer=auth.bearer(req),session=auth.session(req);
+  if(req.method==='POST'){
+    if(!bearer)return res.status(401).json({error:'Invalid sync access key.'});
+    auth.issue(res);return res.status(200).json({ok:true});
+  }
+  if(!bearer&&!session)return res.status(401).json({error:'Sync connection required.'});
+  if(!bearer&&req.method!=='GET'&&!auth.sameOrigin(req))return res.status(403).json({error:'Invalid origin.'});
+  if(req.method==='DELETE'){auth.clear(res);return res.status(200).json({ok:true});}
+  if(session)auth.issue(res);
   try{
     const coll=await collection();
     if(req.method==='GET'){
