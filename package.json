@@ -1,0 +1,29 @@
+{
+  "name": "hamulal-maharaj",
+  "version": "1.0.0",
+  "description": "HAMULAL MAHARAJ local and MongoDB synchronized workspace",
+  "main": "app.js",
+  "scripts": {
+    "start": "node server.cjs",
+    "check": "node --check server.cjs && node --check sync.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashpremium2222-maker/hamulal-maharaj.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ashpremium2222-maker/hamulal-maharaj/issues"
+  },
+  "homepage": "https://github.com/ashpremium2222-maker/hamulal-maharaj#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mongodb": "^8.0.0"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

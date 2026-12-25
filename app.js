@@ -22,7 +22,7 @@
     } catch { return blank(); }
   }
   function persistQuiet() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+    try { localStorage.setItem(KEY, JSON.stringify(state)); window.dispatchEvent(new Event('workspace-saved')); return true; }
     catch { toast('Could not save to browser storage. Download a backup and check browser storage settings.'); return false; }
   }
   function persist() {
@@ -89,7 +89,7 @@
       try{
         const next=JSON.parse(JSON.stringify(state));
         PasteBatches.reverse(next,next.pasteBatches.find(x=>x.id===b.id));
-        localStorage.setItem(KEY,JSON.stringify(next));state=next;
+        localStorage.setItem(KEY,JSON.stringify(next));state=next;window.dispatchEvent(new Event('workspace-saved'));
         window.dispatchEvent(new Event('paste-batches-changed'));renderPasteHistory();renderAll();toast('Paste removed from the sheet.');
       }catch(e){toast(e.message||'Could not delete paste.');}
     });
@@ -211,7 +211,7 @@
           if(!batch.positions.length&&!batch.triples.length)throw Error('Entry not found.');
           PasteBatches.reverse(next,batch);
         }
-        localStorage.setItem(KEY,JSON.stringify(next));state=next;toast('Entry removed.');return true;
+        localStorage.setItem(KEY,JSON.stringify(next));state=next;window.dispatchEvent(new Event('workspace-saved'));toast('Entry removed.');return true;
       }catch(e){toast(e.message||'Could not remove entry.');return false;}
     },
     setClientEditor:fn=>{editClient=fn;}, setResultsRenderer:fn=>{renderResults=fn;} });

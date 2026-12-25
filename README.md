@@ -1,6 +1,14 @@
 # HAMULAL MAHARAJ workspace
 
-Open `index.html` in a current Chrome or Edge browser. Keep the files in the same folder. No installation or network connection is required. Browser storage holds records locally. Use Settings & backup to export a JSON backup before moving the workspace.
+## MongoDB synchronization
+
+Install Node.js, run `npm install`, copy `.env.example` to `.env` and fill in the Atlas credentials and a long random `SYNC_ACCESS_KEY`. Never commit `.env`. Run `npm start` and open http://127.0.0.1:3000/. The loopback server connects automatically. Changes are saved locally and synchronized to the shared Atlas workspace. Concurrent changes are checked by revision and conflicts require a choice.
+
+For Vercel, configure MONGODB_URI, MONGODB_USERNAME, MONGODB_PASSWORD, MONGODB_DATABASE and SYNC_ACCESS_KEY as server-side environment variables and redeploy. The API route requires the sync access key in the browser. Use HTTPS and share the key only with trusted operators. Vercel request limits apply.
+
+To migrate records from an older file-based installation, use Settings & backup to download a JSON backup there, then restore it in the connected workspace. The two browser origins have separate local storage. If Atlas already contains data, review the sync conflict before choosing a workspace.
+
+The database holds one shared workspace snapshot. Sync is not a multi-user merge system. Browser storage remains available for offline edits. Back up before resolving conflicts.
 
 ## Workflow
 
@@ -19,7 +27,7 @@ The example with `27=20`, `01=80`, `112=10`, `107=20`, rates 90 and 9, commissio
 
 ## Limits
 
-This is a separate local browser application. It has no vendor login, expiry enforcement, server synchronization or multi-user database. The layout and shortcuts differ from NXC. Reference commission is stored but has no separate transfer in the traced result formula. The complete vendor paste grammar, multi-sheet save behavior, destructive reset and result reversal have not been matched. Existing entries made with the earlier HAMULAL MAHARAJ version remain in the raw reports and are not automatically converted into panels. The running Release build has not been compared end to end with the debug source.
+The workspace uses a shared MongoDB snapshot when sync is connected. It has no vendor login or expiry enforcement. The layout and shortcuts differ from NXC. Reference commission is stored but has no separate transfer in the traced result formula. The complete vendor paste grammar, multi-sheet save behavior, destructive reset and result reversal have not been matched. Existing entries made with the earlier HAMULAL MAHARAJ version remain in the raw reports and are not automatically converted into panels. The running Release build has not been compared end to end with the debug source.
 
 Compact mode is enabled by default. Switch to Comfortable in the entry panel for larger cells. Open `comparison.html` for the side by side feature comparison. Offline examples cover selected rules and clipboard formats, and do not establish 99% parity.
 
