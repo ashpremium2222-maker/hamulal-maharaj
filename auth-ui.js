@@ -1,7 +1,7 @@
 (()=>{
   if(!document.documentElement.classList.contains('auth-locked'))return;
   const overlay=document.createElement('div');overlay.className='login-overlay';
-  overlay.innerHTML='<form class="login-card"><div class="brand-mark">HM</div><h1>HAMULAL MAHARAJ</h1><p>Sign in to open your workspace.</p><label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label><p class="login-error" role="alert"></p><button class="button primary" type="submit">Login</button></form>';
+  overlay.innerHTML='<form class="login-card"><img class="login-logo" src="logo.png" alt="HAMULAL MAHARAJ logo"><h1>HAMULAL MAHARAJ</h1><p>Sign in to open your workspace.</p><label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label><p class="login-error" role="alert"></p><button class="button primary" type="submit">Login</button></form>';
   document.body.append(overlay);
   const form=overlay.querySelector('form'),input=form.elements.password,error=overlay.querySelector('.login-error');
   function unlock(){document.documentElement.classList.remove('auth-locked');overlay.remove();window.dispatchEvent(new Event('workspace-authenticated'));}

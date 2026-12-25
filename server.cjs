@@ -16,7 +16,7 @@ const key=Buffer.from(process.env.SYNC_ACCESS_KEY);
 const localSession=crypto.randomBytes(32).toString('hex');
 const localHost=()=>['127.0.0.1','localhost','::1'].includes(process.env.HOST||'127.0.0.1');
 const loopbackRequest=req=>localHost()&&['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)&&/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host||'')&&req.headers['sec-fetch-site']==='same-origin';
-const files=new Set(['index.html','comparison.html','styles.css','app.js','engine.js','enhancements.js','mtk-grid.js','mtk.js','paste-batches.js','paste.js','patti-table.js','sheet-cutting.js','sync.js','auth-ui.js']);
+const files=new Set(['index.html','comparison.html','styles.css','app.js','engine.js','enhancements.js','mtk-grid.js','mtk.js','paste-batches.js','paste.js','patti-table.js','sheet-cutting.js','sync.js','auth-ui.js','logo.png','favicon.png']);
 const validAuth=req=>{
   const cookie=(req.headers.cookie||'').split('; ').find(x=>x.startsWith('hamulal_session='))?.slice(16);
   if(cookie===localSession&&localHost())return true;
@@ -55,7 +55,7 @@ async function start(){
       }
       const name=url.pathname==='/'?'index.html':url.pathname.slice(1);
       if(req.method!=='GET'||!files.has(name))return json(res,404,{error:'Not found.'});
-      const ext=path.extname(name),type=ext==='.html'?'text/html; charset=utf-8':ext==='.css'?'text/css; charset=utf-8':'text/javascript; charset=utf-8';
+      const ext=path.extname(name),type=ext==='.png'?'image/png':ext==='.html'?'text/html; charset=utf-8':ext==='.css'?'text/css; charset=utf-8':'text/javascript; charset=utf-8';
       res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'});
       fs.createReadStream(path.join(__dirname,name)).pipe(res);
     }catch{if(!res.headersSent)json(res,500,{error:'Sync service unavailable.'});else res.end();}

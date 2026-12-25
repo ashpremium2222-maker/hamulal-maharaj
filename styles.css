@@ -151,3 +151,9 @@ a.nav-item { text-decoration:none; }
 .login-card label { display:grid; gap:6px; }
 .login-card input { width:100%; box-sizing:border-box; padding:10px; border:1px solid #bbc7da; border-radius:7px; }
 .login-error { color:#b42318; min-height:1em; }
+
+.brand-logo { display:block; width:42px; height:42px; flex:0 0 auto; object-fit:contain; border-radius:8px; }
+.compact-ui .brand-logo { width:36px; height:36px; }
+.mobile-brand .brand-logo { width:32px; height:32px; display:inline-block; vertical-align:middle; }
+.login-logo { width:96px; height:96px; display:block; object-fit:contain; border-radius:14px; }
+@media(max-width:900px){.compact-ui .brand-logo{width:36px;height:36px}}
