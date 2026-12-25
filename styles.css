@@ -143,3 +143,11 @@ a.nav-item { text-decoration:none; }
 .side-history-row small { color:#58677c; display:block; margin-top:3px; }
 .side-delete { background:transparent; border:0; color:#b42318; cursor:pointer; font-size:11px; }
 @media(max-width:950px){.entry-with-history.has-history{grid-template-columns:minmax(0,1fr)}.side-history-list{max-height:230px}}
+
+.auth-locked .shell { display:none !important; }
+.login-overlay { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; background:#edf0f8; padding:16px; }
+.login-card { width:min(390px,100%); box-sizing:border-box; background:white; border:1px solid #d5dceb; border-radius:16px; padding:28px; box-shadow:0 12px 40px #26365b20; }
+.login-card h1 { font-size:23px; margin:14px 0 4px; }
+.login-card label { display:grid; gap:6px; }
+.login-card input { width:100%; box-sizing:border-box; padding:10px; border:1px solid #bbc7da; border-radius:7px; }
+.login-error { color:#b42318; min-height:1em; }

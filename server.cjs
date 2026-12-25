@@ -16,7 +16,7 @@ const key=Buffer.from(process.env.SYNC_ACCESS_KEY);
 const localSession=crypto.randomBytes(32).toString('hex');
 const localHost=()=>['127.0.0.1','localhost','::1'].includes(process.env.HOST||'127.0.0.1');
 const loopbackRequest=req=>localHost()&&['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)&&/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host||'')&&req.headers['sec-fetch-site']==='same-origin';
-const files=new Set(['index.html','comparison.html','styles.css','app.js','engine.js','enhancements.js','mtk-grid.js','mtk.js','paste-batches.js','paste.js','patti-table.js','sheet-cutting.js','sync.js']);
+const files=new Set(['index.html','comparison.html','styles.css','app.js','engine.js','enhancements.js','mtk-grid.js','mtk.js','paste-batches.js','paste.js','patti-table.js','sheet-cutting.js','sync.js','auth-ui.js']);
 const validAuth=req=>{
   const cookie=(req.headers.cookie||'').split('; ').find(x=>x.startsWith('hamulal_session='))?.slice(16);
   if(cookie===localSession&&localHost())return true;

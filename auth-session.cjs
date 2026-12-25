@@ -3,7 +3,7 @@ const seconds=365*24*60*60;
 const secret=()=>process.env.SYNC_ACCESS_KEY||'';
 function equal(a,b){const x=Buffer.from(a||''),y=Buffer.from(b||'');return !!x.length&&x.length===y.length&&crypto.timingSafeEqual(x,y);}
 function bearer(req){return equal((req.headers.authorization||'').replace(/^Bearer /,''),secret());}
-function signature(payload){return crypto.createHmac('sha256',secret()).update('hamulal-session-v1:'+payload).digest('base64url');}
+function signature(payload){return crypto.createHmac('sha256',secret()).update('hamulal-session-v2:'+payload).digest('base64url');}
 function session(req){
   if(!secret())return false;
   const cookie=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('__Host-hamulal_sync='))?.slice('__Host-hamulal_sync='.length);
@@ -19,4 +19,10 @@ function clear(res){res.setHeader('Set-Cookie','__Host-hamulal_sync=; Path=/; Ma
 function sameOrigin(req){
   try{return !!req.headers.origin&&new URL(req.headers.origin).host===req.headers.host&&new URL(req.headers.origin).protocol==='https:';}catch{return false;}
 }
-module.exports={bearer,session,issue,clear,sameOrigin};
+function password(value){
+  const expected=process.env.APP_LOGIN_PASSWORD||'';
+  if(expected.length<12||typeof value!=='string')return false;
+  const digest=x=>crypto.createHash('sha256').update(x).digest();
+  return crypto.timingSafeEqual(digest(value),digest(expected));
+}
+module.exports={bearer,session,issue,clear,sameOrigin,password};

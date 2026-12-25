@@ -58,43 +58,29 @@
   window.addEventListener('workspace-saved',()=>{
     const m=meta();set({...m,dirty:true});if((key||local)&&!paused){status('pending');clearTimeout(timer);timer=setTimeout(()=>sync(),800);}
   });
-  async function authenticate(secret){
-    const r=await fetch('/api/workspace',{method:'POST',headers:{Authorization:'Bearer '+secret}});
-    if(!r.ok)throw Error('Invalid sync access key.');
-    sessionStorage.removeItem(SESSION);key='';local=true;paused=false;
-  }
-  function keyDialog(){
-    return new Promise(resolve=>{
-      const d=document.createElement('dialog');d.className='paste-dialog';
-      d.innerHTML='<h2>Connect Mongo sync</h2><p>Enter the sync access key once. This browser will remember its secure session for up to one year.</p><form><label>Sync access key<input type="password" autocomplete="current-password" required></label><p data-error role="alert"></p><button class="button primary" type="submit">Connect</button> <button class="button subtle" type="button" data-cancel>Cancel</button></form>';
-      d.querySelector('[data-cancel]').onclick=()=>d.close();
-      d.querySelector('form').onsubmit=async e=>{
-        e.preventDefault();const input=d.querySelector('input');
-        try{await authenticate(input.value.trim());input.value='';d.close('connected');}
-        catch{d.querySelector('[data-error]').textContent='Could not connect. Check the access key.';}
-      };
-      d.onclose=()=>{const result=d.returnValue;d.remove();resolve(result);};document.body.append(d);d.showModal();
-    });
-  }
   bar.onclick=async()=>{
     if((key||local)&&!paused){
-      const choice=await dialog('Mongo sync','Manage this browser’s connection.',[['Sync now','sync'],['Disconnect','disconnect'],['Cancel','cancel']]);
-      if(choice==='disconnect'){
-        await fetch('/api/workspace',{method:'DELETE'}).catch(()=>{});
-        key='';local=false;paused=true;sessionStorage.removeItem(SESSION);localStorage.setItem('hamulal.sync.disconnected','1');status('disconnected');return;
+      const choice=await dialog('Mongo sync','Manage this browser’s connection.',[['Sync now','sync'],['Logout','logout'],['Cancel','cancel']]);
+      if(choice==='logout'){
+        if(window.openWorkspaceLogin)await fetch('/api/login',{method:'DELETE'}).catch(()=>{});
+        key='';local=false;paused=true;sessionStorage.removeItem(SESSION);status('disconnected');
+        if(window.openWorkspaceLogin)window.openWorkspaceLogin();
+        else {localStorage.setItem('hamulal.sync.disconnected','1');}
+        return;
       }
       if(choice==='sync')await sync();return;
     }
-    if(await keyDialog()==='connected'){localStorage.removeItem('hamulal.sync.disconnected');await sync(true);}
+    if(window.openWorkspaceLogin){window.openWorkspaceLogin();return;}
+    localStorage.removeItem('hamulal.sync.disconnected');paused=false;await connect();
   };
   async function connect(){
     if(localStorage.getItem('hamulal.sync.disconnected')){status('disconnected');return;}
-    const legacy=sessionStorage.getItem(SESSION);
-    if(legacy){try{await authenticate(legacy);await sync(true);return;}catch{sessionStorage.removeItem(SESSION);}}
-    try{const r=await fetch('/api/local-session',{method:'POST'});if(r.ok){local=true;await sync(true);return;}}catch{}
-    try{await request();local=true;await sync(true);return;}catch{}
-    status('connect');
+    sessionStorage.removeItem(SESSION);
+    try{const r=await fetch('/api/local-session',{method:'POST'});if(r.ok){local=true;paused=false;await sync(true);return;}}catch{}
+    try{await request();local=true;paused=false;await sync(true);return;}catch{}
+    status('login required');
   }
+  window.addEventListener('workspace-authenticated',()=>{paused=false;connect();});
   connect();
   setInterval(()=>{if((key||local)&&!paused)sync();},30000);
   window.addEventListener('online',()=>sync());
