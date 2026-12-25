@@ -3,9 +3,9 @@ const seconds=365*24*60*60;
 const secret=()=>process.env.SYNC_ACCESS_KEY||'';
 function equal(a,b){const x=Buffer.from(a||''),y=Buffer.from(b||'');return !!x.length&&x.length===y.length&&crypto.timingSafeEqual(x,y);}
 function bearer(req){return equal((req.headers.authorization||'').replace(/^Bearer /,''),secret());}
-function signature(payload){return crypto.createHmac('sha256',secret()).update('hamulal-session-v2:'+payload).digest('base64url');}
+function signature(payload){return crypto.createHmac('sha256',secret()).update('hamulal-session-v3:'+crypto.createHash('sha256').update(process.env.APP_LOGIN_PASSWORD||'').digest('hex')+':'+payload).digest('base64url');}
 function session(req){
-  if(!secret())return false;
+  if(!secret()||(process.env.APP_LOGIN_PASSWORD||'').length<12)return false;
   const cookie=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('__Host-hamulal_sync='))?.slice('__Host-hamulal_sync='.length);
   if(!cookie)return false;
   const [payload,sig,extra]=cookie.split('.');

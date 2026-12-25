@@ -17,9 +17,9 @@ async function collection(){
 }
 module.exports=async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
-  const bearer=auth.bearer(req),session=auth.session(req);
-  if(!bearer&&!session)return res.status(401).json({error:'Sync connection required.'});
-  if(!bearer&&req.method!=='GET'&&!auth.sameOrigin(req))return res.status(403).json({error:'Invalid origin.'});
+  const session=auth.session(req);
+  if(!session)return res.status(401).json({error:'Login required.'});
+  if(req.method!=='GET'&&!auth.sameOrigin(req))return res.status(403).json({error:'Invalid origin.'});
   if(req.method==='DELETE'){auth.clear(res);return res.status(200).json({ok:true});}
   if(session)auth.issue(res);
   try{
