@@ -5,7 +5,7 @@ function equal(a,b){const x=Buffer.from(a||''),y=Buffer.from(b||'');return !!x.l
 function bearer(req){return equal((req.headers.authorization||'').replace(/^Bearer /,''),secret());}
 function signature(payload){return crypto.createHmac('sha256',secret()).update('hamulal-session-v3:'+crypto.createHash('sha256').update(process.env.APP_LOGIN_PASSWORD||'').digest('hex')+':'+payload).digest('base64url');}
 function session(req){
-  if(!secret()||(process.env.APP_LOGIN_PASSWORD||'').length<12)return false;
+  if(!secret()||!(process.env.APP_LOGIN_PASSWORD||''))return false;
   const cookie=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('__Host-hamulal_sync='))?.slice('__Host-hamulal_sync='.length);
   if(!cookie)return false;
   const [payload,sig,extra]=cookie.split('.');
@@ -21,7 +21,7 @@ function sameOrigin(req){
 }
 function password(value){
   const expected=process.env.APP_LOGIN_PASSWORD||'';
-  if(expected.length<12||typeof value!=='string')return false;
+  if(!expected.length||typeof value!=='string'||value.length>1024)return false;
   const digest=x=>crypto.createHash('sha256').update(x).digest();
   return crypto.timingSafeEqual(digest(value),digest(expected));
 }
