@@ -106,6 +106,14 @@ globalThis.MtkRules = (() => {
       if(found)lines[i]='';
     }
     lines=lines.flatMap(line=>line.split('\n'));
+    // Vertical anks followed by a category and rate, e.g. 4 / 2 / SP 5.
+    for(let i=0;i<lines.length;i++){
+      const rate=lines[i].match(/^(spdp|sp|dp|tp)[\s\p{P}\p{S}]*(\d+(?:\.\d{1,2})?)\s*(?:rs|inr)?\s*\.?$/iu);
+      if(!rate)continue;
+      let j=i-1;const digits=[];
+      while(j>=0&&/^\d$/.test(lines[j])){digits.unshift(lines[j]);lines[j]='';j--;}
+      if(digits.length)lines[i]=digits.join('.')+'.'+rate[1]+rate[2];
+    }
     // A vertical list of anks can precede a shared SP/DP rate.
     for(let i=0;i<lines.length;i++){
       if(!/^\d[\s\p{P}\p{S}]*(?:sp|dp|tp|spdp)\b/iu.test(lines[i]) &&
