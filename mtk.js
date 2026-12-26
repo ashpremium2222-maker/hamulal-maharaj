@@ -80,14 +80,27 @@ globalThis.MtkRules = (() => {
       .replace(/^\[\d{1,2}:\d{2}(?:\s*[ap]m)?\s*,\s*\d{1,2}[/. -]\d{1,2}[/. -]\d{2,4}\]\s*[^:\n]*:\s*/i,'')
       .replace(/\\\*/g,'*').replace(/\\+\s*$/,'').replace(/^,\s*(?=\d)/,'')
       .replace(/^([a-z])[\s.]+([a-z])[\s.]*$/i,'$1$2').trim());
+    lines=lines.map(line=>{
+      if(/^(?:ಮಿಲನ್|ಮಿಲನ)\s*ಡೇ\s*$/u.test(line)||/^milana\s+day$/i.test(line))return 'Milan Day';
+      return line;
+    });
+    // A trailing "rs" applies one rate to every number in the list.
+    lines=lines.map(line=>{
+      const m=line.match(/^(\d{1,3}(?:[.\s/*=+-]+\d{1,3})+)[.\s/*=+-]*rs[.\s]*(\d+(?:\.\d{1,2})?)\s*\.?$/i);
+      return m?m[1].match(/\d{1,3}/g).map(n=>n+'='+m[2]).join('\n'):line;
+    });
     // "All 100", "All.100" and "Al.100" assign one value to every
     // preceding bare number, including slash-separated Patti lists.
     for(let i=0;i<lines.length;i++){
       const all=lines[i].match(/^all?\s*(?:[.=:+*/-]+\s*)?(\d+(?:\.\d{1,2})?)\s*(?:rs|inr)?\s*\.?$/i);
       if(!all)continue;
       let j=i-1,found=false;
-      while(j>=0&&/^\d{1,3}(?:(?:[\s/,]+|\.(?!\.))\d{1,3})*$/.test(lines[j])){
-        const nums=lines[j].match(/\d{1,3}/g);
+      while(j>=0){
+        const raw=lines[j],clean=raw.replace(/[\s/.*=]+$/g,'');
+        if(!/^\d{1,3}(?:[\s/,.*=]+\d{1,3})*$/.test(clean))break;
+        // A single explicit number=value remains an independent entry.
+        if((clean.match(/=/g)||[]).length===1&&!/[=]\s*$/.test(raw))break;
+        const nums=clean.match(/\d{1,3}/g);
         lines[j]=nums.map(n=>n+'='+all[1]).join('\n');found=true;j--;
       }
       if(found)lines[i]='';
