@@ -83,10 +83,10 @@ globalThis.MtkRules = (() => {
     // "All 100", "All.100" and "Al.100" assign one value to every
     // preceding bare number, including slash-separated Patti lists.
     for(let i=0;i<lines.length;i++){
-      const all=lines[i].match(/^all?\s*(?:[.=:+*/-]+\s*)?(\d+(?:\.\d{1,2})?)\s*\.?$/i);
+      const all=lines[i].match(/^all?\s*(?:[.=:+*/-]+\s*)?(\d+(?:\.\d{1,2})?)\s*(?:rs|inr)?\s*\.?$/i);
       if(!all)continue;
       let j=i-1,found=false;
-      while(j>=0&&/^\d{1,3}(?:[\s/,]+\d{1,3})*$/.test(lines[j])){
+      while(j>=0&&/^\d{1,3}(?:(?:[\s/,]+|\.(?!\.))\d{1,3})*$/.test(lines[j])){
         const nums=lines[j].match(/\d{1,3}/g);
         lines[j]=nums.map(n=>n+'='+all[1]).join('\n');found=true;j--;
       }
@@ -117,6 +117,7 @@ globalThis.MtkRules = (() => {
       const raw=lines[i];
       const line=raw.trim().replace(/\\+\s*$/,'').trim();
       if(!line){section=[];masterGroup='';continue;}
+      if(/^(?:open|close|double)\s*[:.]?$/i.test(line)){section=[];masterGroup='';continue;}
       if(/^(in|out)$/i.test(line)){masterGroup=line.toLowerCase();continue;}
       if(masterGroup){
         const row=line.match(/^(\d)\s*[\p{P}\p{S}]+\s*(\d+(?:\.\d{1,2})?)\s*\.?$/u);
@@ -192,6 +193,11 @@ globalThis.MtkRules = (() => {
       }
       const heading=line.match(/^(.+?)\s+pana\s*$/i);
       if(heading){marketLabel=heading[1].trim();market=markets.find(m=>m.toLowerCase()===marketLabel.toLowerCase())||'';continue;}
+      const masterList=line.match(/^(\d(?:\s*=\s*\d)+)\s*=\s*(\d+)\s*\.?$/);
+      if(masterList){
+        for(const digit of masterList[1].match(/\d/g))other.push(String(100+(Number(digit)||10))+'='+masterList[2]);
+        continue;
+      }
       const group=line.includes('=')
         ?line.match(/^([^=]+)\s*=\s*(\d+)\s*\.?$/u)
         :line.match(/^(\d{1,3}(?:\s*[\p{P}\p{S}]+\s*\d{1,3})+)\s*[\p{P}\p{S}]+\s*(\d+)\s*\.?$/u)
