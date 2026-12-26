@@ -80,14 +80,14 @@ globalThis.MtkRules = (() => {
       .replace(/^\[\d{1,2}:\d{2}(?:\s*[ap]m)?\s*,\s*\d{1,2}[/. -]\d{1,2}[/. -]\d{2,4}\]\s*[^:\n]*:\s*/i,'')
       .replace(/\\\*/g,'*').replace(/\\+\s*$/,'').replace(/^,\s*(?=\d)/,'')
       .replace(/^([a-z])[\s.]+([a-z])[\s.]*$/i,'$1$2').trim());
-    // "All 100" assigns the value to the preceding list of numbers.
+    // "All 100", "All.100" and "Al.100" assign one value to every
+    // preceding bare number, including slash-separated Patti lists.
     for(let i=0;i<lines.length;i++){
-      const all=lines[i].match(/^all\s*=?\s*(\d+(?:\.\d{1,2})?)\s*\.?$/i);
+      const all=lines[i].match(/^all?\s*(?:[.=:+*/-]+\s*)?(\d+(?:\.\d{1,2})?)\s*\.?$/i);
       if(!all)continue;
       let j=i-1,found=false;
-      while(j>=0&&/^\d{1,3}(?:[\s\p{P}\p{S}]+\d{1,3})*$/u.test(lines[j])){
-        const nums=lines[j].match(/\d+/g);
-        if(nums.length===2)break; // A number/value pair already has a value.
+      while(j>=0&&/^\d{1,3}(?:[\s/,]+\d{1,3})*$/.test(lines[j])){
+        const nums=lines[j].match(/\d{1,3}/g);
         lines[j]=nums.map(n=>n+'='+all[1]).join('\n');found=true;j--;
       }
       if(found)lines[i]='';
