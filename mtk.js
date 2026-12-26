@@ -79,7 +79,7 @@ globalThis.MtkRules = (() => {
     let lines=text.replace(/\r/g,'').split('\n').map(raw=>raw.trim()
       .replace(/^\[\d{1,2}:\d{2}(?:\s*[ap]m)?\s*,\s*\d{1,2}[/. -]\d{1,2}[/. -]\d{2,4}\]\s*[^:\n]*:\s*/i,'')
       .replace(/\\\*/g,'*').replace(/\\+\s*$/,'').replace(/^,\s*(?=\d)/,'')
-      .replace(/^([a-z])\s+([a-z])$/i,'$1$2').trim());
+      .replace(/^([a-z])[\s.]+([a-z])[\s.]*$/i,'$1$2').trim());
     // "All 100" assigns the value to the preceding list of numbers.
     for(let i=0;i<lines.length;i++){
       const all=lines[i].match(/^all\s*=?\s*(\d+(?:\.\d{1,2})?)\s*\.?$/i);
