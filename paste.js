@@ -17,6 +17,10 @@ globalThis.SheetPaste=(()=>{
     for(let i=0;i<lines.length;i++){
       let line=lines[i].trim().replace(/\\\*/g,'*').replace(/\\+\s*$/,'').trim().replace(/^\[\d{1,2}:\d{2}\s*(?:am|pm),\s*\d{1,2}\/\d{1,2}\/\d{4}\]\s*[^:]*:\s*/i,'');
       if(!line)continue;
+      // Ignore common WhatsApp market headings, dates, dividers and totals.
+      if(/^\d{1,2}[-/.]+\d{1,2}[-/.]+\d{4}$/.test(line)||
+         /^[\\/\s._=+*-]+$/.test(line)||/^total\s*[-=:.]*\s*\d+\s*$/i.test(line)||
+         /^(?:sridevi|seridevi|sridvei|sd)$/i.test(line))continue;
       // Dotted entries such as 12...75. use the dots as separators.
       const dotted=line.match(/^(\d{1,4})\s*\.{2,}\s*(\d+)\s*\.?$/);
       if(dotted)line=`${dotted[1]}=${dotted[2]}`;

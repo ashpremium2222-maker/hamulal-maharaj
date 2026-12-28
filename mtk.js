@@ -88,6 +88,7 @@ globalThis.MtkRules = (() => {
     // WhatsApp notes sometimes use a rate marker between two number lists:
     // 50+51+56+(25)opaa+112+348+(25). Keep the marker's value on both lists.
     lines=lines.flatMap(line=>{
+      if(/^\d{1,2}[-/.]+\d{1,2}[-/.]+\d{4}$/.test(line))return [];
       const marked=line.match(/^([\d+*/:.×-]+?)\s*[+*/:.×-]+\s*\((\d+)\)\s*opaa\s*[+*/:.×-]+\s*([\d+*/:.×-]+?)\s*\((\d+)\)\s*$/i);
       if(marked)return [marked[1]+'='+marked[2],marked[3]+'='+marked[4]];
       if(/^[\\/\s._=+*-]+$/.test(line)||/^total\s*[-=:.]*\s*\d+\s*$/i.test(line))return [];
