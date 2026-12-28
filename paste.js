@@ -20,7 +20,7 @@ globalThis.SheetPaste=(()=>{
       // Ignore common WhatsApp market headings, dates, dividers and totals.
       if(/^\d{1,2}[-/.]+\d{1,2}[-/.]+\d{4}$/.test(line)||
          /^[\\/\s._=+*-]+$/.test(line)||/^total\s*[-=:.]*\s*\d+\s*$/i.test(line)||
-         /^(?:sridevi|seridevi|sridvei|sd)$/i.test(line))continue;
+         /^(?:sridevi|shridevi|seridevi|sridvei)(?:\s+(?:day|night))?$|^sd$/i.test(line))continue;
       // Dotted entries such as 12...75. use the dots as separators.
       const dotted=line.match(/^(\d{1,4})\s*\.{2,}\s*(\d+)\s*\.?$/);
       if(dotted)line=`${dotted[1]}=${dotted[2]}`;

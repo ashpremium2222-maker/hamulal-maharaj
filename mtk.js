@@ -82,6 +82,7 @@ globalThis.MtkRules = (() => {
       .replace(/^([a-z])[\s.]+([a-z])[\s.]*$/i,'$1$2').trim());
     lines=lines.map(line=>{
       if(/^(?:ಮಿಲನ್|ಮಿಲನ)\s*ಡೇ\s*$/u.test(line)||/^milana\s+day$/i.test(line))return 'Milan Day';
+      if(/^shridevi(?:\s+day)?$/i.test(line))return 'Sridevi Day';
       if(/^(?:sridvei|seridevi)$/i.test(line))return 'Sridevi';
       return line;
     });
