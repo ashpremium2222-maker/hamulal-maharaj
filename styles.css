@@ -44,6 +44,15 @@ a.nav-item { text-decoration:none; }
 .paste-errors { display:grid; gap:7px; margin-top:10px; color:#a8202b; }
 .paste-error-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:7px 9px; border:1px solid #f1c7cb; border-radius:7px; background:#fff6f6; }
 .paste-error-row span { overflow-wrap:anywhere; }
+.device-row { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid #edf0f5; }
+.device-row:last-child { border-bottom:0; }
+.device-main { min-width:0; flex:1; }
+.device-title { display:flex; align-items:center; gap:9px; color:#344158; font-size:11px; }
+.device-current { padding:3px 7px; border-radius:20px; background:#eaf8f2; color:#278365; font-size:8px; font-weight:700; }
+.device-main>p { margin:6px 0; color:#7d899b; font-size:9px; overflow-wrap:anywhere; }
+.device-meta { display:flex; flex-wrap:wrap; gap:6px 16px; color:#77849a; font-size:9px; }
+.device-meta strong { color:#526078; }
+@media(max-width:600px){.device-row{align-items:flex-start;flex-direction:column}.device-row>.button{align-self:flex-end}}
 .compact-ui .sidebar { width:170px; padding:10px 8px; }
 .compact-ui .brand { padding:2px 5px 13px; gap:6px; }
 .compact-ui .brand-mark { width:27px; height:27px; font-size:13px; border-radius:6px; }

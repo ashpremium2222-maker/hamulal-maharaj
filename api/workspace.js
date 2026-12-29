@@ -17,11 +17,12 @@ async function collection(){
 }
 module.exports=async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
-  const session=auth.session(req);
+  let session;
+  try{session=await auth.session(req);if(session?.legacy)session=await auth.issue(res,req);}
+  catch{return res.status(503).json({error:'Session service unavailable.'});}
   if(!session)return res.status(401).json({error:'Login required.'});
   if(req.method!=='GET'&&!auth.sameOrigin(req))return res.status(403).json({error:'Invalid origin.'});
-  if(req.method==='DELETE'){auth.clear(res);return res.status(200).json({ok:true});}
-  if(session)auth.issue(res);
+  if(req.method==='DELETE'){await auth.clear(req,res);return res.status(200).json({ok:true});}
   try{
     const coll=await collection();
     if(req.method==='GET'){

@@ -47,7 +47,7 @@
     $('pageCrumb').textContent=label;
     if (page==='sheet-detail') renderSheetDetail();
     if (page==='reports') renderReport();
-    if (page==='paste-history') renderPasteHistory();
+    if (page==='paste-history') { renderPasteHistory(); renderLoginDevices(); }
     if (page==='mtk') refreshMtk();
     window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -94,6 +94,31 @@
       }catch(e){toast(e.message||'Could not delete paste.');}
     });
   }
+  async function renderLoginDevices(){
+    const list=$('loginDevicesList');if(!list)return;list.innerHTML='<p class="muted-text">Loading login devices…</p>';
+    try{
+      const response=await fetch('/api/sessions',{cache:'no-store'}),data=await response.json();
+      if(!response.ok)throw Error(data.error||'Could not load login devices.');
+      const sessions=Array.isArray(data.sessions)?data.sessions:[];
+      list.innerHTML=sessions.length?sessions.map(device=>{
+        const current=device._id===data.currentId;
+        const when=device.lastSeenAt?new Date(device.lastSeenAt).toLocaleString():'Unknown';
+        return `<article class="device-row"><div class="device-main"><div class="device-title"><strong>${current?'This device':'Signed-in device'}</strong>${current?'<span class="device-current">Current</span>':''}</div><p>${h(device.userAgent||'Unknown device')}</p><div class="device-meta"><span><strong>IP</strong> ${h(device.ip||'Unknown')}</span><span><strong>Location</strong> ${h(device.location||'Location unavailable')}</span><span><strong>Last active</strong> ${h(when)}</span></div></div><button class="button subtle small" type="button" data-logout-device="${h(device._id)}">Log out</button></article>`;
+      }).join(''):'<p class="muted-text">No active login sessions found.</p>';
+      list.querySelectorAll('[data-logout-device]').forEach(button=>button.onclick=async()=>{
+        const current=button.dataset.logoutDevice===data.currentId;
+        if(!confirm(current?'Log out this device now?':'Log out this device?'))return;
+        button.disabled=true;
+        try{
+          const result=await fetch('/api/sessions',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:button.dataset.logoutDevice})});
+          const body=await result.json();if(!result.ok)throw Error(body.error||'Could not log out this device.');
+          if(current){location.reload();return;}
+          toast('Device logged out.');renderLoginDevices();
+        }catch(error){button.disabled=false;toast(error.message||'Could not log out this device.');}
+      });
+    }catch(error){list.innerHTML=`<p class="muted-text">${h(error.message||'Could not load login devices.')}</p>`;}
+  }
+  $('refreshLoginDevices')?.addEventListener('click',renderLoginDevices);
   function updateNavCounts() { $('navSheets').textContent=state.sheets.filter(s=>s.status!=='closed').length; $('navClients').textContent=state.clients.length; }
   function renderDashboard() {
     $('statSheets').textContent=state.sheets.filter(s=>s.status!=='closed').length;
