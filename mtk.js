@@ -97,9 +97,11 @@ globalThis.MtkRules = (() => {
     });
     // A trailing "rs" applies one rate to every number in the list.
     lines=lines.map(line=>{
+      const all=line.match(/^(\d{1,3}(?:[.\s/*=+-]+\d{1,3})+)[.\s/*=+-]*all[.\s/*=+-]*(\d+(?:\.\d{1,2})?)\s*\.?$/i);
+      if(all)return all[1].match(/\d{1,3}/g).map(n=>n+'='+all[2]).join('\n');
       const m=line.match(/^(\d{1,3}(?:[.\s/*=+-]+\d{1,3})+)[.\s/*=+-]*rs[.\s]*(\d+(?:\.\d{1,2})?)\s*\.?$/i);
       return m?m[1].match(/\d{1,3}/g).map(n=>n+'='+m[2]).join('\n'):line;
-    });
+    }).flatMap(line=>line.split('\n'));
     // "All 100", "All.100" and "Al.100" assign one value to every
     // preceding bare number, including slash-separated Patti lists.
     for(let i=0;i<lines.length;i++){
