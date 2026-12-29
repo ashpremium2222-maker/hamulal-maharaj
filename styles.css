@@ -41,6 +41,9 @@ a.nav-item { text-decoration:none; }
 .paste-dialog textarea { width:100%; resize:vertical; border:1px solid #b9c8df; border-radius:6px; padding:9px; font:14px/1.45 Consolas,monospace; }
 .paste-preview-list { display:flex; flex-wrap:wrap; gap:5px; max-height:145px; overflow:auto; margin-top:8px; }
 .paste-preview-list span { background:#edf2ff; padding:4px 7px; border-radius:4px; font-size:12px; }
+.paste-errors { display:grid; gap:7px; margin-top:10px; color:#a8202b; }
+.paste-error-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:7px 9px; border:1px solid #f1c7cb; border-radius:7px; background:#fff6f6; }
+.paste-error-row span { overflow-wrap:anywhere; }
 .compact-ui .sidebar { width:170px; padding:10px 8px; }
 .compact-ui .brand { padding:2px 5px 13px; gap:6px; }
 .compact-ui .brand-mark { width:27px; height:27px; font-size:13px; border-radius:6px; }

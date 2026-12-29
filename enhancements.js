@@ -226,7 +226,16 @@ function installSheetRules(ctx) {
       catch(e){invalidate();$('pastePreview').textContent=e.message;return;}
     }else route=$('pasteRouteMtk').checked?MtkRules.mixed($('pasteText').value):{triples:[],other:$('pasteText').value};
     const parsed=SheetPaste.parse(route.other);routed=route.triples;checked=null;$('pasteApply').disabled=true;
-    if(parsed.errors.length||(!parsed.entries.length&&!routed.length)){$('pastePreview').textContent=parsed.errors.join(' · ')||'No entries found.';return;}
+    if(parsed.errors.length){
+      $('pastePreview').innerHTML='<div class="paste-errors"><strong>Paste errors</strong>'+parsed.errors.map(error=>{const m=error.match(/^Line (\d+):/);return `<div class="paste-error-row"><span>${h(error)}</span>${m?`<button class="button subtle small" type="button" data-paste-error-line="${m[1]}">Take me there</button>`:''}</div>`;}).join('')+'</div>';
+      $('pastePreview').querySelectorAll('[data-paste-error-line]').forEach(button=>button.onclick=()=>{
+        const lineNumber=Number(button.dataset.pasteErrorLine),textarea=$('pasteText'),lines=textarea.value.split('\n');
+        let start=0;for(let i=1;i<lineNumber&&i<lines.length;i++)start+=lines[i-1].length+1;
+        const end=start+(lines[lineNumber-1]?.length||0);textarea.focus();textarea.setSelectionRange(start,end);
+      });
+      return;
+    }
+    if(!parsed.entries.length&&!routed.length){$('pastePreview').textContent='No entries found.';return;}
     checked=parsed.entries;const sum=checked.reduce((n,e)=>n+e.value,0);
     $('pastePreview').innerHTML=`<strong>${checked.length} HAMULAL MAHARAJ positions · Total ${sum}</strong><div class="paste-preview-list">${checked.map(e=>`<span>${h(Number(e.key)>100?'Haraf '+(Number(e.key)%10):'Jodi '+e.key)} = ${e.value}</span>`).join('')}</div>${routed.length?`<p>Add directly to MTK Sheet: ${routed.map(e=>h(e.number)+' = '+e.amount+' ('+e.category+')').join(', ')}</p>`:''}<p class="muted-text">Single digits go to Haraf/Master In. All entries use the selected market and client.</p>`;$('pasteApply').disabled=false;};
   $('pasteApply').onclick=()=>{if(!checked||!draftClient||preview)return;
