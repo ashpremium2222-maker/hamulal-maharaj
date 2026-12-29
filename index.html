@@ -25,6 +25,7 @@
         <button class="nav-item" data-page="agents"><span>◉</span> Agents</button>
         <a class="nav-item" href="comparison.html"><span>⇄</span> HAMULAL MAHARAJ comparison</a>
         <button class="nav-item" data-page="paste-history"><span>▤</span> Paste history</button>
+        <button class="nav-item" data-page="login-devices"><span>⌘</span> Login devices</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="local-note"><span class="pulse"></span><span><strong>Local workspace</strong><small>Saved in this browser</small></span></div>
@@ -42,7 +43,8 @@
 
       <div class="content">
         <section class="page" id="page-mtk"></section>
-        <section class="page" id="page-paste-history"><div class="page-heading"><div><div class="eyebrow">WORKSPACE ACTIVITY</div><h1>Paste history</h1><p>Review applied batches and remove their contributions from the original sheet.</p></div></div><article class="panel-card"><div id="pasteHistoryList"></div></article><article class="panel-card section-gap"><div class="panel-head"><div><h2>Login devices</h2><p>Review active sessions, IP addresses and approximate locations.</p></div><button class="button subtle small" id="refreshLoginDevices" type="button">Refresh</button></div><div id="loginDevicesList"><p class="muted-text">Loading login devices…</p></div></article></section>
+        <section class="page" id="page-paste-history"><div class="page-heading"><div><div class="eyebrow">WORKSPACE ACTIVITY</div><h1>Paste history</h1><p>Review applied batches and remove their contributions from the original sheet.</p></div></div><article class="panel-card"><div id="pasteHistoryList"></div></article></section>
+        <section class="page" id="page-login-devices"><div class="page-heading"><div><div class="eyebrow">ACCOUNT SECURITY</div><h1>Login devices</h1><p>Review active sessions, IP addresses and approximate locations.</p></div><button class="button subtle" id="refreshLoginDevices" type="button">Refresh</button></div><article class="panel-card"><div id="loginDevicesList"><p class="muted-text">Loading login devices…</p></div></article></section>
         <section class="page active" id="page-home">
           <div class="page-heading"><div><div class="eyebrow">YOUR OPERATIONS</div><h1>Overview</h1><p>A clear view of sheets, entries and account activity.</p></div><button class="button primary" data-go="sheets">＋ New sheet</button></div>
           <div class="stat-grid">

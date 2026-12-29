@@ -43,11 +43,12 @@
     else { activePage=page; }
     document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===`page-${page}`));
     document.querySelectorAll('.nav-item[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
-    const label={home:'Overview',mtk:'MTK',sheets:'Sheets','sheet-detail':'Sheet detail',clients:'Clients',agents:'Agents',results:'Results',ledger:'Khata & ledger',reports:'Reports','paste-history':'Paste history',settings:'Settings & backup'}[page]||'Workspace';
+    const label={home:'Overview',mtk:'MTK',sheets:'Sheets','sheet-detail':'Sheet detail',clients:'Clients',agents:'Agents',results:'Results',ledger:'Khata & ledger',reports:'Reports','paste-history':'Paste history','login-devices':'Login devices',settings:'Settings & backup'}[page]||'Workspace';
     $('pageCrumb').textContent=label;
     if (page==='sheet-detail') renderSheetDetail();
     if (page==='reports') renderReport();
-    if (page==='paste-history') { renderPasteHistory(); renderLoginDevices(); }
+    if (page==='paste-history') renderPasteHistory();
+    if (page==='login-devices') renderLoginDevices();
     if (page==='mtk') refreshMtk();
     window.scrollTo({top:0,behavior:'smooth'});
   }
